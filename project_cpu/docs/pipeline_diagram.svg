@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d4f"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b6fd8"/></marker>
+  </defs>
+  <rect width="1100" height="470" fill="#ffffff"/>
+  <text x="550" y="28" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2328">RV32IM 5-Stage Pipeline – Datapath Overview</text>
+
+  <!-- Hazard units -->
+  <rect x="140" y="48" width="250" height="52" rx="8" fill="#fff4e5" stroke="#d9822b" stroke-width="2"/>
+  <text x="265" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">Stall Unit</text>
+  <text x="265" y="89" text-anchor="middle" font-size="12" fill="#57606a">load-use / MUL-use → 1-cycle bubble</text>
+  <rect x="600" y="48" width="250" height="52" rx="8" fill="#ffebe9" stroke="#cf222e" stroke-width="2"/>
+  <text x="725" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">Flush Unit</text>
+  <text x="725" y="89" text-anchor="middle" font-size="12" fill="#57606a">taken branch / JAL / JALR</text>
+
+  <!-- stall lines -->
+  <path d="M265,100 V112 H130 V158" fill="none" stroke="#d9822b" stroke-width="2" marker-end="url(#o)"/>
+  <path d="M224,112 V138" fill="none" stroke="#d9822b" stroke-width="2" marker-end="url(#o)"/>
+  <path d="M265,112 H434 V138" fill="none" stroke="#d9822b" stroke-width="2" marker-end="url(#o)"/>
+  <text x="150" y="128" font-size="11.5" fill="#d9822b" font-weight="600">hold PC</text>
+  <!-- flush lines -->
+  <path d="M640,100 V124 H231 V138" fill="none" stroke="#cf222e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <path d="M441,124 V138" fill="none" stroke="#cf222e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <path d="M647,124 V138" fill="none" stroke="#cf222e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <path d="M780,158 V102" fill="none" stroke="#cf222e" stroke-width="2" marker-end="url(#r)"/>
+  <text x="786" y="140" font-size="11.5" fill="#cf222e" font-weight="600">taken</text>
+
+  <!-- Pipeline registers -->
+  <g fill="#d0d7de" stroke="#57606a" stroke-width="1.5">
+    <rect x="220" y="140" width="15" height="170" rx="3"/>
+    <rect x="430" y="140" width="15" height="170" rx="3"/>
+    <rect x="640" y="140" width="15" height="170" rx="3"/>
+    <rect x="850" y="140" width="15" height="170" rx="3"/>
+  </g>
+  <g font-size="11" fill="#1f2328" font-weight="700" text-anchor="middle">
+    <text transform="translate(231,262) rotate(-90)">IF/ID</text>
+    <text transform="translate(441,262) rotate(-90)">ID/EX</text>
+    <text transform="translate(651,262) rotate(-90)">EX/MEM</text>
+    <text transform="translate(861,262) rotate(-90)">MEM/WB</text>
+  </g>
+
+  <!-- Stages -->
+  <g font-size="13" fill="#1f2328" text-anchor="middle">
+    <rect x="40" y="160" width="170" height="130" rx="8" fill="#eaf1fd" stroke="#3b6fd8" stroke-width="2"/>
+    <text x="125" y="186" font-size="17" font-weight="700">IF</text>
+    <text x="125" y="210" font-weight="600">IFETCH</text>
+    <text x="125" y="230" fill="#57606a" font-size="12">PC, PC+4</text>
+    <text x="125" y="248" fill="#57606a" font-size="12">ITCM (instr. memory)</text>
+
+    <rect x="250" y="160" width="170" height="130" rx="8" fill="#eaf1fd" stroke="#3b6fd8" stroke-width="2"/>
+    <text x="335" y="186" font-size="17" font-weight="700">ID</text>
+    <text x="335" y="210" font-weight="600">IDECODE + CONTROL</text>
+    <text x="335" y="230" fill="#57606a" font-size="12">register file read</text>
+    <text x="335" y="248" fill="#57606a" font-size="12">immediate generation</text>
+
+    <rect x="460" y="160" width="170" height="130" rx="8" fill="#eaf1fd" stroke="#3b6fd8" stroke-width="2"/>
+    <text x="545" y="186" font-size="17" font-weight="700">EX</text>
+    <text x="545" y="210" font-weight="600">EXECUTE</text>
+    <text x="545" y="230" fill="#57606a" font-size="12">ALU, branch target</text>
+    <text x="545" y="248" fill="#57606a" font-size="12">forwarding muxes</text>
+    <text x="545" y="272" fill="#3b6fd8" font-size="12" font-weight="600">MUL stage 1</text>
+
+    <rect x="670" y="160" width="170" height="130" rx="8" fill="#eaf1fd" stroke="#3b6fd8" stroke-width="2"/>
+    <text x="755" y="186" font-size="17" font-weight="700">MEM</text>
+    <text x="755" y="210" font-weight="600">DMEMORY</text>
+    <text x="755" y="230" fill="#57606a" font-size="12">DTCM load / store</text>
+    <text x="755" y="248" fill="#57606a" font-size="12">branch resolution</text>
+    <text x="755" y="272" fill="#3b6fd8" font-size="12" font-weight="600">MUL stage 2</text>
+
+    <rect x="880" y="160" width="170" height="130" rx="8" fill="#eaf1fd" stroke="#3b6fd8" stroke-width="2"/>
+    <text x="965" y="186" font-size="17" font-weight="700">WB</text>
+    <text x="965" y="210" font-weight="600">WB_MUX</text>
+    <text x="965" y="230" fill="#57606a" font-size="12">ALU / load / MUL</text>
+    <text x="965" y="248" fill="#57606a" font-size="12">result select</text>
+  </g>
+  <!-- main flow -->
+  <g stroke="#57606a" stroke-width="2">
+    <line x1="210" y1="200" x2="218" y2="200" marker-end="url(#a)"/><line x1="235" y1="200" x2="248" y2="200" marker-end="url(#a)"/>
+    <line x1="420" y1="200" x2="428" y2="200" marker-end="url(#a)"/><line x1="445" y1="200" x2="458" y2="200" marker-end="url(#a)"/>
+    <line x1="630" y1="200" x2="638" y2="200" marker-end="url(#a)"/><line x1="655" y1="200" x2="668" y2="200" marker-end="url(#a)"/>
+    <line x1="840" y1="200" x2="848" y2="200" marker-end="url(#a)"/><line x1="865" y1="200" x2="878" y2="200" marker-end="url(#a)"/>
+  </g>
+
+  <!-- Forwarding unit -->
+  <rect x="470" y="350" width="150" height="50" rx="8" fill="#e8f5ec" stroke="#2e7d4f" stroke-width="2"/>
+  <text x="545" y="372" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">Forwarding Unit</text>
+  <text x="545" y="390" text-anchor="middle" font-size="11.5" fill="#57606a">EX / MEM hazards</text>
+  <path d="M647,310 V365 H622" fill="none" stroke="#2e7d4f" stroke-width="2" marker-end="url(#g)"/>
+  <path d="M857,310 V385 H622" fill="none" stroke="#2e7d4f" stroke-width="2" marker-end="url(#g)"/>
+  <path d="M545,350 V292" fill="none" stroke="#2e7d4f" stroke-width="2" marker-end="url(#g)"/>
+  <text x="551" y="340" font-size="11.5" fill="#2e7d4f" font-weight="600">bypass</text>
+
+  <!-- Write-back -->
+  <path d="M965,290 V430 H335 V292" fill="none" stroke="#3b6fd8" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="650" y="450" text-anchor="middle" font-size="12.5" fill="#3b6fd8" font-weight="600">write-back: rd, data, RegWrite → register file</text>
+</svg>
