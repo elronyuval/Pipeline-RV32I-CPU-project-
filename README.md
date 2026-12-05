@@ -15,7 +15,7 @@ The repository holds two related designs, both written in structural VHDL, simul
 
 Converts the supplied single-cycle RV32IM core into a five-stage pipeline: **IF → ID → EX → MEM → WB**.
 
-![5-stage pipeline diagram](docs/pipeline_diagram.svg)
+![5-stage pipeline diagram](project_cpu/docs/pipeline_diagram.svg)
 
 | Block | What it does |
 |---|---|
@@ -35,7 +35,7 @@ Full per-file description: [`risc v cpu - project/DOC/Readme.txt.md`](risc%20v%2
 
 The single-cycle core connected to on-chip memory and peripherals over a shared byte-wide bidirectional data bus, with the I/O region starting at `0x2000`.
 
-![MCU system block diagram](docs/mcu_block_diagram.svg)
+![MCU system block diagram](project_cpu/docs/mcu_block_diagram.svg)
 
 **Peripherals**
 
