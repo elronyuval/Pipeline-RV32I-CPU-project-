@@ -1,6 +1,6 @@
 # RISC-V RV32IM CPU Cores & MCU in Structural VHDL
 
-Final project of the **Advanced CPU Architecture and Hardware Accelerators Lab (361-1-4693)**, Ben-Gurion University of the Negev, 2026.
+Final project of the **Advanced CPU Architecture and Hardware Accelerators Lab **, Ben-Gurion University of the Negev, 2026.
 
 The repository holds two related designs, both written in structural VHDL, simulated in ModelSim, synthesized in Quartus and validated on a **DE10-Standard** board (Cyclone V `5CSXFC6D6F31C6`) with Signal-Tap:
 
