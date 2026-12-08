@@ -2,8 +2,6 @@
 
 Final project of the **Advanced CPU Architecture and Hardware Accelerators Lab (361-1-4693)**, Ben-Gurion University of the Negev, 2026.
 
-**Authors:** Yuval Elron & Amit Postelnik
-
 The repository holds two related designs, both written in structural VHDL, simulated in ModelSim, synthesized in Quartus and validated on a **DE10-Standard** board (Cyclone V `5CSXFC6D6F31C6`) with Signal-Tap:
 
 1. **RV32IM CPU core.** A single-cycle baseline and a **5-stage pipelined** version built from it (Lab 5).
